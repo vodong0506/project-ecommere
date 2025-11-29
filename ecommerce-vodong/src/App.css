@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+.center_bar {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* Tạo thanh dưới bằng ::after */
+.center_bar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%; /* bắt đầu từ giữa */
+  transform: translateX(-50%); /* căn giữa */
+  height: 2px;
+  width: 0; /* bắt đầu ẩn */
+  background-color: black;
+  transition: width 0.4s ease; /* hiệu ứng mở rộng */
+}
+
+/* Khi hover, mở ra từ giữa ra hai bên */
+.center_bar:hover::after {
+  width: 100%;
+}
+
+/* Rung lắc qua lại khi click */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
