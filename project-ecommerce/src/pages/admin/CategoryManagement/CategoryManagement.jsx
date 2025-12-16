@@ -22,7 +22,7 @@ import {
 } from "../../../services/category-management";
 const LIMIT_RECORD_PER_PAGE = 10;
 export const CategoryManagement = () => {
-  const { data, handleGetList, isLoading } = useGetListCategory({
+  const { data, handleGetList /*isLoading*/ } = useGetListCategory({
     page: 1,
     limit: 10,
   });

@@ -53,6 +53,7 @@ export default function DialogCategory({
     }));
   };
   console.log(formCategory, "formCategory");
+
   const handleAddCategory = async () => {
     setIsLoading(true);
     const data = {
@@ -73,8 +74,6 @@ export default function DialogCategory({
         handleClose();
       }
     }
-
-    console.log(res, "xxxxxx");
   };
 
   React.useEffect(() => {

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+.container {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1480px;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.center_bar {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+/* Tạo thanh dưới bằng ::after */
+.center_bar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%; /* bắt đầu từ giữa */
+  transform: translateX(-50%); /* căn giữa */
+  height: 2px;
+  width: 0; /* bắt đầu ẩn */
+  background-color: black;
+  transition: width 0.4s ease; /* hiệu ứng mở rộng */
+}
+
+/* Khi hover, mở ra từ giữa ra hai bên */
+.center_bar:hover::after {
+  width: 100%;
+}
+
+/* Rung lắc qua lại khi click */
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* HTML: <div class="loader"></div> */
+/* HTML: <div class="loader"></div> */
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: fit-content;
+  font-weight: bold;
+  font-family: sans-serif;
+  font-size: 30px;
+  padding-bottom: 8px;
+  background: linear-gradient(currentColor 0 0) 0 100%/0% 3px no-repeat;
+  animation: l2 2s linear infinite;
+}
+.loader:before {
+  content: "Loading...";
+}
+@keyframes l2 {
+  to {
+    background-size: 100% 3px;
+  }
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-zoomIn {
+  animation: zoomIn 0.8s ease-out;
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-150px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-slideInLeft {
+  animation: slideInLeft 0.5s ease-out backwards;
+}

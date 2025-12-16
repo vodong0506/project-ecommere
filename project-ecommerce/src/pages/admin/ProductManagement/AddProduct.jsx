@@ -18,14 +18,17 @@ import Stack from "@mui/material/Stack";
 import useGetListCategory from "../../../hooks/useGetListCategory";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import useGetDetailProduct from "../../../services/useGetDetailProduct";
-import { createProducts, updateProducts } from "../../../services/product-management";
+import {
+  createProducts,
+  updateProducts,
+} from "../../../services/product-management";
 
 export default function CreateProduct() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
-  console.log(id,"id");
-  
+  console.log(id, "id");
+
   const { detailProduct } = useGetDetailProduct(id);
   const { data } = useGetListCategory({
     page: 1,
@@ -97,6 +100,7 @@ export default function CreateProduct() {
       attributes: { ...prev.attributes, [key]: updated },
     }));
   };
+
   const getChangedFields = (original, updated) => {
     const changed = {};
 
@@ -118,6 +122,7 @@ export default function CreateProduct() {
 
     return changed;
   };
+
   const hanldeCreateProduct = async () => {
     const parsedForm = {
       ...form,
@@ -125,8 +130,8 @@ export default function CreateProduct() {
       price: +form.price,
       salePercent: +form.salePercent,
     };
-    console.log(id,"nghiemmmmmmm");
-    
+    console.log(id, "nghiemmmmmmm");
+
     if (id) {
       const changedFields = getChangedFields(initialForm, parsedForm);
       if (Object.keys(changedFields).length === 0) {
@@ -149,6 +154,7 @@ export default function CreateProduct() {
       }
     }
   };
+
   useEffect(() => {
     if (detailProduct) {
       setForm(detailProduct);
@@ -160,7 +166,7 @@ export default function CreateProduct() {
       });
     }
   }, [detailProduct]);
-  console.log(form, "formformformform",detailProduct,data?.data);
+  console.log(form, "formformformform", detailProduct, data?.data);
 
   return (
     <div className="space-y-4">

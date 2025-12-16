@@ -1,5 +1,5 @@
 import React from "react";
-import img_banner from "../../../assets/banner-1_sysmlz.webp"
+import img_banner from "../../../assets/banner-1_sysmlz.webp";
 export const SectionBanner = () => {
   return (
     <section className="relative overflow-hidden">
@@ -11,7 +11,7 @@ export const SectionBanner = () => {
         </h2>
 
         <a
-          style={{animationDelay:"0.3s"}}
+          style={{ animationDelay: "0.3s" }}
           href="#none"
           className="animate-slideInLeft mt-4 lg:mt-8 h-9 border border-white px-7 inline-flex items-center font-semibold text-white rounded-full text-[15px] hover:bg-white hover:text-black transition-all duration-300"
         >

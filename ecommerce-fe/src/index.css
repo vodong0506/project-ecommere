@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  /* Custom spacing values */
+  --spacing-15: 3.75rem; /* 60px */
+  --spacing-25: 6.25rem; /* 100px */
+  --spacing-30: 7.5rem; /* 120px */
+  --spacing-35: 8.75rem; /* 140px */
+  --spacing-50: 12.5rem; /* 200px */
+  --spacing-66: 16.5rem; /* 264px */
+  --spacing-80: 20rem; /* 320px */
+  --spacing-110: 27.5rem; /* 440px */
+  
+  /* Custom top/bottom values */
+  --top-15: 3.75rem;
+  --top-30: 7.5rem;
+  --right-50: 12.5rem;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+
