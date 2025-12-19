@@ -25,7 +25,7 @@ const SectionSellerProduct = () => {
 
   return (
     <>
-      <section id="best-seller" className="mt-5 md:mt-15">
+      <section id="best-seller" className="mt-5 md:mt-15 scroll-mt-25">
         <img
           src="https://cdn.hstatic.net/files/1000178779/collection/banner-web__12__ae2dfa717ec34579973037d536f42f51.png"
           alt=""

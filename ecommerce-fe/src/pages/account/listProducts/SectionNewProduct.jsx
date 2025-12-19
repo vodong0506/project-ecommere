@@ -27,7 +27,7 @@ const SectionNewProduct = () => {
 
   return (
     <>
-      <section id="new-arrivals" className="mt-5 md:mt-15">
+      <section id="new-arrivals" className="mt-5 md:mt-15 scroll-mt-25">
         <img
           src="https://cdn.hstatic.net/files/1000178779/collection/hang-moi-ve_541b08aa458540ec8ddc9d6ada8d6e86.png"
           alt=""

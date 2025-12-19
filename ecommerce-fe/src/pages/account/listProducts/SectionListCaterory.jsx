@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import useGetListCategory from "../../../hooks/useGetListCategory";
 
 const SectionListCaterory = () => {
@@ -7,7 +7,9 @@ const SectionListCaterory = () => {
   const toId = (text) =>
     text
       .toLowerCase()
-      .replace(/\s+/g, "-")
+      .normalize("NFD") // tách dấu
+      .replace(/[\u0300-\u036f]/g, "") // xoá dấu
+      .replace(/\s+/g, "-") // space → -
       .replace(/[^a-z0-9-]/g, "");
 
   const handleScrollToCategory = (name) => {
@@ -18,9 +20,32 @@ const SectionListCaterory = () => {
     }
   };
 
+  useEffect(() => {
+    if (window.location.hash === "#category") {
+      setTimeout(() => {
+        document
+          .getElementById("category")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (window.location.hash === "#category") {
+      const timer = setTimeout(() => {
+        const el = document.getElementById("category");
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 500); // đợi component + data render xong
+
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
   return (
     <>
-      <section className="container mt-5 md:mt-15">
+      <section id="category" className="container mt-5 md:mt-15 scroll-mt-50">
         <ul className="flex flex-nowrap w-full overflow-x-auto scroll-smooth gap-5 md:gap-10 py-5">
           {data &&
             data?.data?.data.map((item) => (

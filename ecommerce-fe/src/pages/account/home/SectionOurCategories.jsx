@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import useGetListCategory from "../../../hooks/useGetListCategory";
+import { Link } from "react-router-dom";
 
 export const SectionOurCategories = () => {
-  const numberLimit = 6;
+  const numberLimit = 3;
   const [limit, setLimit] = useState(numberLimit);
   const { data } = useGetListCategory({ limit: limit, page: 1 });
   // console.log(data, "datadatadata");
@@ -16,15 +17,15 @@ export const SectionOurCategories = () => {
         <div className="container">
           <div className="flex items-center justify-between">
             <h2 className="text-3xl font-bold">Our Categories</h2>
-            <a
-              href="#none"
-              className="mt-6 lg:mt-0 h-9 border border-black px-7 inline-flex items-center font-semibold text-black rounded-full text-[15px] hover:bg-black hover:text-white transition-all duration-300"
+            <Link
+              to="/products#category"
+              className="mt-6 lg:mt-0 h-9 border border-black px-7 inline-flex items-center font-semibold text-black rounded-full"
             >
               View All
-            </a>
+            </Link>
           </div>
 
-          <ul className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10 cursor-pointer">
+          <ul className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 cursor-pointer">
             {data &&
               data?.data.map((item, index) => (
                 <li

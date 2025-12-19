@@ -1,18 +1,13 @@
 import React, { useMemo } from "react";
 import useGetListProducts from "../../../hooks/useGetListProduct";
 import BoxProduct from "../../../components/BoxProduct";
+import { toSlug } from "../../../libs/utils/toSlug";
 
 const SectionProductByCategory = () => {
   const { data } = useGetListProducts({
     page: 1,
     limit: 100, // lấy nhiều để xử lý phía FE
   });
-
-  const toId = (text) =>
-    text
-      .toLowerCase()
-      .replace(/\s+/g, "-")
-      .replace(/[^a-z0-9-]/g, "");
 
   // Group products theo category
   const groupedProducts = useMemo(() => {
@@ -40,8 +35,10 @@ const SectionProductByCategory = () => {
           return (
             <div
               key={categoryName}
-              id={toId(categoryName)}
-              className={`mt-5 container ${index !== 0 ? "mt-15" : ""}`}
+              id={toSlug(categoryName)}
+              className={`mt-5 container ${
+                index !== 0 ? "mt-15" : ""
+              } scroll-mt-25`}
             >
               {/* Title */}
               <div className="flex flex-col gap-5">
