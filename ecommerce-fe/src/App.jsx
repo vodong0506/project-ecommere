@@ -16,6 +16,7 @@ import { setCart } from "./store/features/cart/cartSlice";
 import { ShoppingCart } from "./pages/account/shoppingCart/ShoppingCart";
 import { ToastContainer } from "react-toastify";
 import DetailProduct from "./pages/detailProduct/DetailProduct";
+import ListProducts from "./pages/account/listProducts/ListProducts";
 
 function App() {
   const { accessToken } = useSelector((state) => state.auth);
@@ -58,6 +59,14 @@ function App() {
           element={
             <LayoutAccount>
               <ShoppingCart />
+            </LayoutAccount>
+          }
+        ></Route>
+        <Route
+          path="/products"
+          element={
+            <LayoutAccount>
+              <ListProducts />
             </LayoutAccount>
           }
         ></Route>

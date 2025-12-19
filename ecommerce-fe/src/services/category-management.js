@@ -2,6 +2,7 @@ import {
   API_CREATE_CATEGORY,
   API_DETAIL_CATEGORY,
   API_GET_LIST_CATEGORY,
+  API_GET_PRODUCT_BY_CATEGORY,
   API_REMOVE_CATEGORY,
   API_UPDATE_CATEGORY,
 } from "../constant/api";
@@ -36,4 +37,12 @@ export const getDetailCategories = async (id) => {
 
 export const updateCategories = async (id, data) => {
   return await axiosClient.put(`${API_UPDATE_CATEGORY}/${id}`, data);
+};
+
+export const getProductsByCategory = async (categoryId) => {
+  return await axiosClient.get(API_GET_PRODUCT_BY_CATEGORY, {
+    pathParams: {
+      categoryId,
+    },
+  });
 };

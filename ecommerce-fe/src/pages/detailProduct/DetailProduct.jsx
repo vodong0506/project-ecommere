@@ -1,15 +1,25 @@
-import React, { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Backdrop, CircularProgress } from "@mui/material";
 import ico_star_active from "../../assets/ico_star_active.png";
+import ico_eye from "../../assets/ico_eye.png";
+import ico_check from "../../assets/ico_check.png";
+import ico_heart from "../../assets/ico_heart.png";
+import ico_reload from "../../assets/ico_reload.png";
+import ico_question from "../../assets/ico_question.png";
+import ico_shipping from "../../assets/ico_shipping.png";
+import ico_share from "../../assets/ico_share.png";
+import ico_shipping2 from "../../assets/ico_shipping2.png";
+import img_payment from "../../assets/img_payment.avif";
 import useGetDetailProduct from "../../services/useGetDetailProduct";
 import { useAddToCart } from "../../hooks/useAddToCart";
 import useGetProductsByCategory from "../../hooks/useGetProductsByCategory";
 import { formatBigNumber } from "../../libs/utils/format-big-number";
-import { BoxProduct } from "../../components/BoxProduct";
+import BoxProduct from "../../components/BoxProduct";
 
 const DetailProduct = () => {
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const id = searchParams.get("id");
   const { detailProduct } = useGetDetailProduct(id);
   const { handleAddToCart } = useAddToCart();
@@ -17,29 +27,48 @@ const DetailProduct = () => {
     detailProduct?.categoryId._id
   );
   const [selectedImg, setSelectedImg] = useState("");
+  const [isAddToCart, setIsAddToCart] = useState(false);
+  const [quantity, setQuantity] = useState(1);
+  const MAX_QUANTITY = 10;
+  const MIN_QUANTITY = 1;
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []); // chạy 1 lần khi component mount
 
   const handleChangeImg = (url) => {
     setSelectedImg(url);
   };
+
+  const handleDeceme = () => {
+    setQuantity((prev) => Math.max(prev - 1, MIN_QUANTITY));
+  };
+
+  const handleInceme = () => {
+    setQuantity((prev) => Math.min(prev + 1, MAX_QUANTITY));
+  };
+
   return detailProduct ? (
-    <div className="container">
-      <ul className="flex gap-2 items-center py-4">
+    <div className="container mt-18 md:mt-25">
+      <ul className="flex gap-2 items-center py-4 flex-wrap">
         <li>
-          <Link className="text-sm" to={"/"}>
+          <Link className="text-xs sm:text-sm text-blue-500 underline" to={"/"}>
             Home /{" "}
           </Link>
         </li>
         <li>
-          <Link className="text-sm" to={""}>
+          <Link className="text-xs sm:text-sm text-blue-500 underline" to={""}>
             {detailProduct.categoryId.name} /{" "}
           </Link>
         </li>
         <li>
-          <Link className="text-sm">{detailProduct.name}</Link>
+          <Link className="text-xs sm:text-sm text-blue-500 underline">
+            {detailProduct.name}
+          </Link>
         </li>
       </ul>
       <div className="lg:grid grid-cols-5 gap-7 mt-4">
-        <div className="col-span-3 flex gap-3">
+        <div className="col-span-3 flex gap-3 md:justify-center">
           <ul className="flex flex-col gap-4">
             {detailProduct.images.map((url) => (
               <li
@@ -48,7 +77,7 @@ const DetailProduct = () => {
                   (selectedImg ? selectedImg : detailProduct.images[0]) === url
                     ? "border-black border "
                     : ""
-                } w-[82px] cursor-pointer p-2 rounded-md hover:border-black transition-all`}
+                } w-[85px] md:w-[120px] cursor-pointer p-2 rounded-md hover:border-black transition-all`}
                 onClick={() => handleChangeImg(url)}
               >
                 <img className="image" src={url} />
@@ -58,7 +87,7 @@ const DetailProduct = () => {
           <div className="overflow-hidden">
             <div className="rounded-xl overflow-hidden">
               <img
-                className="image"
+                className="image md:h-[600px] lg:h-[900px]"
                 src={selectedImg ? selectedImg : detailProduct.images[0]}
               />
             </div>
@@ -104,44 +133,47 @@ const DetailProduct = () => {
             <p className="flex items-center gap-2 mt-2">
               <img
                 className="w-5 block animate-flicker"
-                src={ico_star_active}
+                src={ico_eye}
                 alt="ico_eye"
               />
               <span className="font-medium text-sm">35 Đang xem</span>
             </p>
 
             <p className="flex items-center gap-2 mt-6">
-              <img
-                className="w-5 block"
-                src={ico_star_active}
-                alt="ico_checked"
-              />{" "}
+              <img className="w-5 block" src={ico_check} alt="ico_checked" />{" "}
               <span className="text-green font-medium text-sm">Còn hàng</span>
             </p>
             <div className="mt-6 flex items-center gap-3">
               <div className="flex items-center w-max relative">
                 <button
+                  onClick={() => handleDeceme()}
                   type="button"
-                  className="text-lg block text-[0px] absolute left-4"
+                  className="text-lg block text-[0px] absolute left-4 cursor-pointer"
                 >
                   <span className="text-2xl leading-6">-</span>
                 </button>
                 <input
                   type="text"
                   className="w-[120px] h-[50px] border px-10 border-gray rounded-full text-center"
-                  value="1"
+                  value={quantity}
+                  disabled
                 />
                 <button
+                  onClick={() => handleInceme()}
                   type="button"
-                  className="text-lg block text-[0px] absolute right-4"
+                  className="text-lg block text-[0px] absolute right-4 cursor-pointer"
                 >
                   <span className="text-2xl leading-6">+</span>
                 </button>
               </div>
 
               <button
-                onClick={() => handleAddToCart(id, 1, detailProduct.name)}
-                className="h-[50px] bg-black text-white font-semibold text-sm px-4 flex-1 rounded-full hover:bg hover:bg-white border hover:border-black hover:text-black transition-all"
+                onClick={() => {
+                  handleAddToCart(id, quantity, detailProduct.name),
+                    setIsAddToCart(true);
+                  setTimeout(() => setIsAddToCart(false), 1500);
+                }}
+                className="h-[50px] bg-black cursor-pointer text-white font-semibold text-sm px-4 flex-1 rounded-full hover:bg hover:bg-white border hover:border-black hover:text-black transition-all"
               >
                 Add To Cart
               </button>
@@ -149,7 +181,7 @@ const DetailProduct = () => {
                 type="button"
                 className="p-4 bg-white border border-[#e6e6e6] rounded-full"
               >
-                <img className="w-4" src={ico_star_active} alt="ico_heart" />
+                <img className="w-4" src={ico_heart} alt="ico_heart" />
               </button>
             </div>
 
@@ -159,7 +191,7 @@ const DetailProduct = () => {
                   type="button"
                   className="flex items-center gap-4 text-sm font-medium"
                 >
-                  <img className="w-4" src={ico_star_active} alt="ico_reload" />
+                  <img className="w-4" src={ico_reload} alt="ico_reload" />
                   Compare
                 </button>
               </li>
@@ -168,11 +200,7 @@ const DetailProduct = () => {
                   type="button"
                   className="flex items-center gap-4 text-sm font-medium"
                 >
-                  <img
-                    className="w-4"
-                    src={ico_star_active}
-                    alt="ico_question"
-                  />
+                  <img className="w-4" src={ico_question} alt="ico_question" />
                   Question
                 </button>
               </li>
@@ -181,11 +209,7 @@ const DetailProduct = () => {
                   type="button"
                   className="flex items-center gap-4 text-sm font-medium"
                 >
-                  <img
-                    className="w-4"
-                    src={ico_star_active}
-                    alt="ico_shipping"
-                  />
+                  <img className="w-4" src={ico_shipping} alt="ico_shipping" />
                   Shipping info
                 </button>
               </li>
@@ -194,7 +218,7 @@ const DetailProduct = () => {
                   type="button"
                   className="flex items-center gap-4 text-sm font-medium"
                 >
-                  <img className="w-4" src={ico_star_active} alt="ico_share" />
+                  <img className="w-4" src={ico_share} alt="ico_share" />
                   Share
                 </button>
               </li>
@@ -204,7 +228,7 @@ const DetailProduct = () => {
               <div>
                 <img
                   className="block w-9"
-                  src={ico_star_active}
+                  src={ico_shipping2}
                   alt="ico_shipping2"
                 />
               </div>
@@ -223,7 +247,7 @@ const DetailProduct = () => {
 
             <div className="p-[15px] rounded-xl border border-[#dedede] flex items-start gap-3">
               <div>
-                <img src={ico_star_active} className="w-6 block" alt="" />
+                <img src={ico_check} className="w-6 block" alt="ico_check" />
               </div>
               <div className="text-sm">
                 <p className="text-lightGray">
@@ -241,11 +265,7 @@ const DetailProduct = () => {
 
             <div className="text-center mt-6 p-6 bg-[#f6f6f6] rounded-lg">
               <p className="text-sm tracking-widest">Guaranteed Checkout</p>
-              <img
-                className="block mt-3"
-                src={ico_star_active}
-                alt="icon paymen"
-              />
+              <img className="block mt-3" src={img_payment} alt="icon paymen" />
             </div>
           </div>
         </div>
@@ -297,12 +317,45 @@ const DetailProduct = () => {
         <h2 className="text-center text-lg lg:text-3xl font-semibold">
           You may also like
         </h2>
-        <ul className="mt-8 lg:grid grid-cols-4 gap-7">
+        <ul className="mt-8 md:grid grid-cols-2 lg:grid-cols-4 gap-7">
           {productsByCategory &&
             productsByCategory.map((item) => (
               <BoxProduct key={item._id} item={item} />
             ))}
         </ul>
+        <div
+          className={`fixed top-20 md:top-30 -right-5 shadow-xl rounded-xl z-50 bg-white transition duration-300 ${
+            isAddToCart ? "-translate-x-10" : "translate-x-full"
+          }`}
+        >
+          <div className="bg-green-400">
+            <p className="font-bold text-white text-center">THÊM THÀNH CÔNG</p>
+          </div>
+          <div className="flex gap-5 p-2">
+            <img
+              className="w-20 mt-2"
+              src={detailProduct.images[0]}
+              alt="img product"
+            />
+            <div className="flex flex-col gap-1">
+              <p>
+                {detailProduct.name.length > 20
+                  ? detailProduct.name.slice(0, 20) + "..."
+                  : detailProduct.name}
+              </p>
+              <p className="text-red-500 text-sm font-semibold">
+                {formatBigNumber(detailProduct.price, true)}
+              </p>
+              <p className="text-sm">Số lượng: x{quantity}</p>
+              <button
+                onClick={() => navigate("/shopping-cart")}
+                className="border border-black font-semibold text-sm rounded-md py-0.5 hover:bg-black hover:text-white transition-all duration-200 cursor-pointer mt-4"
+              >
+                Xem giỏ hàng
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   ) : (

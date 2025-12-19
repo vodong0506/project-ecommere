@@ -45,7 +45,7 @@ export const SectionOurCategories = () => {
 
           <button
             onClick={() => handleLoadMore()}
-            className="bg-black text-white p-2 cursor-pointer font-semibold hover:bg-gray-700 transition duration-300 mt-10 flex items-center justify-center mx-auto"
+            className="bg-black rounded-md text-white p-2 cursor-pointer font-semibold hover:bg-gray-700 transition duration-300 mt-10 flex items-center justify-center mx-auto"
           >
             XEM THÊM
           </button>

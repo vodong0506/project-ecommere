@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import icon_eye from "../assets/ico_eye.png";
 // import axios from "axios";
@@ -15,6 +15,10 @@ const Register = () => {
   });
   const [error, setError] = useState("");
   const navigata = useNavigate();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []); // chạy 1 lần khi component mount
 
   const handleChange = (e) => {
     const { name, value } = e.target;

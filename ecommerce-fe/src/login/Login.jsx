@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import icon_eye from "../assets/ico_eye.png";
 // import axios from "axios";
@@ -21,6 +21,10 @@ const Login = () => {
   const [isLoadding, setIsLoadding] = useState(false);
   const [userRole, setUserRole] = useState("USER");
   const dispash = useDispatch();
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []); // chạy 1 lần khi component mount
 
   const handleShowPassword = () => {
     setIsShow(!isShow);

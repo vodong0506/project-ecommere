@@ -81,9 +81,13 @@ const Navbar = () => {
         {/* item-pages in navbar */}
         <div className="hidden xl:block">
           <ul className="flex gap-10">
-            <li className="font-norma center_bar py-1">Home</li>
+            <Link to={"/"}>
+              <li className="font-norma center_bar py-1">Home</li>
+            </Link>
             <li className="font-norma center_bar py-1">Shop</li>
-            <li className="font-norma center_bar py-1">Product</li>
+            <Link to={"/products"}>
+              <li className="font-norma center_bar py-1">Product</li>
+            </Link>
             <li className="font-norma center_bar py-1">Blog</li>
             <li className="font-norma center_bar py-1">Fetuared</li>
           </ul>
@@ -108,10 +112,10 @@ const Navbar = () => {
 
             <ul
               ref={dropdownRef}
-              className={`bg-white shadow-2xl rounded-sm p-2 absolute top-12 -right-5 z-50 w-60 scale-0 transition-all duration-150 ease-in ${
+              className={`bg-white shadow-2xl rounded-sm p-2 absolute top-12 -right-5 z-50 w-60 scale-0 transition-all duration-200 ease-in ${
                 isOpen
-                  ? "opacity-100 translate-y-0 scale-100"
-                  : "opacity-0 -translate-y-4 scale-95"
+                  ? "opacity-100 translate-y-0 translate-x-0 scale-100"
+                  : "opacity-0 -translate-y-30 translate-x-20 scale-0"
               }`}
             >
               {/* Tam giác hướng lên */}

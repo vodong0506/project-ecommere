@@ -1,5 +1,5 @@
 import useSWR from "swr";
-import { API_GET_PRODUCT_BY_CATEGORY } from "../constant/apis";
+import { API_GET_PRODUCT_BY_CATEGORY } from "../constant/api";
 import { getProductsByCategory } from "../services/category-management";
 
 const useGetProductsByCategory = (categoryId) => {

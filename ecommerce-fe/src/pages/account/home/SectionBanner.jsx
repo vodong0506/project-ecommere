@@ -1,7 +1,9 @@
 import React from "react";
 import banner from "../../../assets/banner-1_sysmlz.webp";
+import { useNavigate } from "react-router-dom";
 
 const SectionBanner = () => {
+  const navigate = useNavigate();
   return (
     <>
       <section className="relative overflow-hidden mt-16">
@@ -12,6 +14,7 @@ const SectionBanner = () => {
             Blending Form and Function
           </h2>
           <button
+            onClick={() => navigate("/products")}
             style={{ animationDelay: "0.3s" }}
             className="animate-slideInLeft mt-4 lg:mt-8 h-9 border border-white px-7 inline-flex items-center font-semibold text-white rounded-full text-[15px] hover:bg-white hover:text-black transition-all duration-300 cursor-pointer"
           >

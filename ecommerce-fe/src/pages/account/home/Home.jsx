@@ -31,6 +31,10 @@ const Home = () => {
     });
   };
 
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []); // chạy 1 lần khi component mount
+
   return (
     <>
       <div>

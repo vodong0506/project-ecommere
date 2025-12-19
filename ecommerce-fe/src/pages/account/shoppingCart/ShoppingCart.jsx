@@ -8,6 +8,7 @@ import { setCart } from "../../../store/features/cart/cartSlice";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
 import remove from "../../../assets/remove.png";
+import { toSlug } from "../../../libs/utils/toSlug";
 
 export const ShoppingCart = () => {
   const cartItems = useSelector((state) => state.cart.items);
@@ -23,6 +24,10 @@ export const ShoppingCart = () => {
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+  }, []); // chạy 1 lần khi component mount
 
   const handleDecrementCart = async (productId, quantity) => {
     const res = await updateCart(productId, quantity);
@@ -50,14 +55,14 @@ export const ShoppingCart = () => {
       navigate("/login");
       return;
     }
-    navigate("/");
+    navigate("/products");
   };
 
   return (
     <>
-      <section className="mt-20 md:mt-25 lg:mt-30 mx-5">
+      <section className="container mt-20 md:mt-25 lg:mt-30 mx-5">
         <div className="flex gap-1">
-          <Link>
+          <Link to={"/"}>
             <p className="text-sm text-blue-500 underline">Trang chủ</p>
           </Link>
           <p>/</p>
@@ -66,7 +71,7 @@ export const ShoppingCart = () => {
           </Link>
         </div>
 
-        <div className="container mt-10">
+        <div className="mt-10">
           <div className="flex gap-5 items-center">
             <img className="w-10 lg:w-15" src={shopping} alt="" />
             <h2 className="font-semibold text-xl lg:text-2xl">SHOPPING CART</h2>
@@ -81,18 +86,30 @@ export const ShoppingCart = () => {
                     key={item.productId._id}
                     className="flex gap-5 w-[350px] md:w-[650px] relative"
                   >
-                    <img
-                      className="w-[120px] md:w-40 h-40 md:h-[200px] object-cover rounded-md"
-                      src={item.productId.images[0]}
-                      alt="image product"
-                    />
+                    <Link
+                      to={`/${toSlug(item.productId.name)}?id=${
+                        item.productId._id
+                      }`}
+                    >
+                      <img
+                        className="w-[120px] md:w-40 h-40 md:h-[200px] object-cover rounded-md cursor-pointer"
+                        src={item.productId.images[0]}
+                        alt="image product"
+                      />
+                    </Link>
                     <div className="flex flex-col justify-between w-full">
                       <div>
-                        <h3 className="font-semibold md:text-xl">
-                          {isSmall && item.productId.name.length > 20
-                            ? item.productId.name.slice(0, 20) + "..."
-                            : item.productId.name.slice(0, 35) + "..."}
-                        </h3>
+                        <Link
+                          to={`/${toSlug(item.productId.name)}?id=${
+                            item.productId._id
+                          }`}
+                        >
+                          <h3 className="font-semibold md:text-xl hover:underline">
+                            {isSmall && item.productId.name.length > 20
+                              ? item.productId.name.slice(0, 20) + "..."
+                              : item.productId.name.slice(0, 35) + "..."}
+                          </h3>
+                        </Link>
                         <p className="text-red-500 mt-1 text-sm md:text-md">
                           {formatBigNumber(item.productId.price, true)}
                         </p>

@@ -7,6 +7,7 @@ export const API_GET_LIST_CATEGORY = "/categories";
 export const API_REMOVE_CATEGORY = "/categories/:id";
 export const API_DETAIL_CATEGORY = "/categories/:id";
 export const API_UPDATE_CATEGORY = "/categories";
+export const API_GET_PRODUCT_BY_CATEGORY = "/products/category/:categoryId";
 
 // Product
 export const API_GET_LIST_PRODUCT = "/products";
