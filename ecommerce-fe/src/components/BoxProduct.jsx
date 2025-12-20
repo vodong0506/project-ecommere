@@ -55,7 +55,7 @@ const BoxProduct = ({ item }) => {
           )}
 
           <Link
-            to={`/${toSlug(item.name)}?id=${item._id}`}
+            to={`/products/:${toSlug(item.name)}?id=${item._id}`}
             className="rounded-xl bg-white lg:h-[385px]"
             onMouseEnter={() => setIsHoveringImage(true)}
             onMouseLeave={() => setIsHoveringImage(false)}

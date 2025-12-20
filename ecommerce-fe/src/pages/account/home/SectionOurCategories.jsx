@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import useGetListCategory from "../../../hooks/useGetListCategory";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { toSlug } from "../../../libs/utils/toSlug";
 
 export const SectionOurCategories = () => {
   const numberLimit = 3;
   const [limit, setLimit] = useState(numberLimit);
   const { data } = useGetListCategory({ limit: limit, page: 1 });
+  const navigate = useNavigate();
   // console.log(data, "datadatadata");
   const handleLoadMore = () => {
     setLimit((prev) => prev + numberLimit);
@@ -30,6 +32,7 @@ export const SectionOurCategories = () => {
               data?.data.map((item, index) => (
                 <li
                   key={index}
+                  onClick={() => navigate(`/products#${toSlug(item.name)}`)}
                   className="rounded-[20px] overflow-hidden relative group"
                 >
                   <img

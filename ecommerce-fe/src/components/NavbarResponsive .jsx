@@ -61,21 +61,23 @@ const NavbarResponsive = (props) => {
 
           {/* Profile */}
         </div>
-        <div
-          onClick={() => setSlideMenu(false)}
-          className="mt-10 w-full bg-white rounded-2xl p-3 flex items-center gap-5 cursor-pointer"
-        >
-          {user ? (
-            <div className={` bg-[rgb(239,236,232)] py-2 px-4 rounded-4xl`}>
-              <p className="font-bold text-gray-500">
-                {user?.name?.charAt(0).toUpperCase()}
-              </p>
-            </div>
-          ) : (
-            <img className="w-10" src={profile} alt="icon profile" />
-          )}
-          <p>{user ? user.name : "Profile"}</p>
-        </div>
+        <Link to={"/profile"}>
+          <div
+            onClick={() => setSlideMenu(false)}
+            className="mt-10 w-full bg-white rounded-2xl p-3 flex items-center gap-5 cursor-pointer"
+          >
+            {user ? (
+              <div className={` bg-[rgb(239,236,232)] py-2 px-4 rounded-4xl`}>
+                <p className="font-bold text-gray-500">
+                  {user?.name?.charAt(0).toUpperCase()}
+                </p>
+              </div>
+            ) : (
+              <img className="w-10" src={profile} alt="icon profile" />
+            )}
+            <p>{user ? user.name : "Profile"}</p>
+          </div>
+        </Link>
 
         <Link to={"/admin"}>
           <div

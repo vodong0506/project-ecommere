@@ -1,3 +1,4 @@
+//Auth
 export const API_REGISTER = "/auth/register";
 export const API_LOGIN = "/auth/login";
 
@@ -21,3 +22,8 @@ export const API_ADD_TO_CARD = "/cart/add";
 export const API_GET_CARTS = "/cart";
 export const API_REMOVE_CART_ITEM = "/cart/remove/:productId";
 export const API_UPDATE_CART = "/cart/update";
+
+//Order
+export const API_CHECKOUT_ORDER = "/orders";
+export const API_GET_USER_ORDERS = "/orders";
+export const API_DETAIL_ORDER = "/orders/:id";

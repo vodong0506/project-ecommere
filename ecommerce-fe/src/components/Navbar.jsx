@@ -121,7 +121,7 @@ const Navbar = () => {
               {/* Tam giác hướng lên */}
               <div className="absolute -top-2 right-6 w-0 h-0 border-l-8 border-r-8 border-b-8 border-transparent border-b-gray-200"></div>
 
-              <Link to="/">
+              <Link to="/profile">
                 <li
                   className="cursor-pointer hover:bg-blue-50 transition-all duration-300 py-2 rounded-md px-5 flex items-center gap-5"
                   onClick={() => setIsOpen(!isOpen)}

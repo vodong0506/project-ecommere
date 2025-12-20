@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Backdrop, CircularProgress } from "@mui/material";
+import { useDispatch, useSelector } from "react-redux";
 import ico_star_active from "../../assets/ico_star_active.png";
 import ico_eye from "../../assets/ico_eye.png";
 import ico_check from "../../assets/ico_check.png";
-import ico_heart from "../../assets/ico_heart.png";
 import ico_reload from "../../assets/ico_reload.png";
 import ico_question from "../../assets/ico_question.png";
 import ico_shipping from "../../assets/ico_shipping.png";
@@ -16,12 +16,19 @@ import { useAddToCart } from "../../hooks/useAddToCart";
 import useGetProductsByCategory from "../../hooks/useGetProductsByCategory";
 import { formatBigNumber } from "../../libs/utils/format-big-number";
 import BoxProduct from "../../components/BoxProduct";
+import { deleteCartItem } from "../../services/cart-sevices";
+import { setCart } from "../../store/features/cart/cartSlice";
+import { toSlug } from "../../libs/utils/toSlug";
 
 const DetailProduct = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const cartItems = useSelector((state) => state.cart.items);
+  const { user } = useSelector((state) => state.auth);
   const id = searchParams.get("id");
   const { detailProduct } = useGetDetailProduct(id);
+  console.log(detailProduct);
   const { handleAddToCart } = useAddToCart();
   const { productsByCategory } = useGetProductsByCategory(
     detailProduct?.categoryId._id
@@ -48,25 +55,50 @@ const DetailProduct = () => {
     setQuantity((prev) => Math.min(prev + 1, MAX_QUANTITY));
   };
 
+  const handleBuyNow = async () => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    try {
+      // Xóa tất cả sản phẩm trong giỏ hàng hiện tại
+      if (cartItems.length > 0) {
+        const deletePromises = cartItems.map((item) =>
+          deleteCartItem(item.productId._id)
+        );
+        await Promise.all(deletePromises);
+        dispatch(setCart([]));
+      }
+
+      // Thêm sản phẩm mới vào giỏ hàng
+      await handleAddToCart(id, quantity, detailProduct.name);
+
+      // Điều hướng đến trang thanh toán
+      navigate("/order");
+    } catch (error) {
+      console.error("Error in handleBuyNow:", error);
+    }
+  };
+
   return detailProduct ? (
-    <div className="container mt-18 md:mt-25">
-      <ul className="flex gap-2 items-center py-4 flex-wrap">
-        <li>
-          <Link className="text-xs sm:text-sm text-blue-500 underline" to={"/"}>
-            Home /{" "}
-          </Link>
-        </li>
-        <li>
-          <Link className="text-xs sm:text-sm text-blue-500 underline" to={""}>
-            {detailProduct.categoryId.name} /{" "}
-          </Link>
-        </li>
-        <li>
-          <Link className="text-xs sm:text-sm text-blue-500 underline">
-            {detailProduct.name}
-          </Link>
-        </li>
-      </ul>
+    <div className="container mt-18 md:mt-25 lg:mt-30">
+      <nav className="flex items-center gap-2 text-sm mb-8">
+        <Link to={"/"} className=" text-blue-600 underline transition-colors">
+          Trang chủ
+        </Link>
+        <span className="text-gray-400">/</span>
+        <span
+          onClick={() =>
+            navigate(`/products#${toSlug(detailProduct.categoryId.name)}`)
+          }
+          className=" text-blue-600 underline transition-colors cursor-pointer"
+        >
+          {detailProduct.categoryId.name}
+        </span>
+        <span className="text-gray-400">/</span>
+        <span className="text-gray-900 font-medium">{detailProduct.name}</span>
+      </nav>
       <div className="lg:grid grid-cols-5 gap-7 mt-4">
         <div className="col-span-3 flex gap-3 md:justify-center">
           <ul className="flex flex-col gap-4">
@@ -168,20 +200,20 @@ const DetailProduct = () => {
               </div>
 
               <button
+                onClick={handleBuyNow}
+                className="h-[50px] bg-black cursor-pointer text-white font-semibold text-sm px-10 md:px-40 lg:px-30 flex-1 rounded-full hover:bg-white border hover:border-black hover:text-black transition-all"
+              >
+                Buy now
+              </button>
+              <button
                 onClick={() => {
                   handleAddToCart(id, quantity, detailProduct.name),
                     setIsAddToCart(true);
                   setTimeout(() => setIsAddToCart(false), 1500);
                 }}
-                className="h-[50px] bg-black cursor-pointer text-white font-semibold text-sm px-4 flex-1 rounded-full hover:bg hover:bg-white border hover:border-black hover:text-black transition-all"
+                className="h-10 text-xs bg-black cursor-pointer text-white font-semibold md:text-sm flex-1 rounded-full hover:bg hover:bg-white border hover:border-black hover:text-black transition-all"
               >
                 Add To Cart
-              </button>
-              <button
-                type="button"
-                className="p-4 bg-white border border-[#e6e6e6] rounded-full"
-              >
-                <img className="w-4" src={ico_heart} alt="ico_heart" />
               </button>
             </div>
 
@@ -319,9 +351,9 @@ const DetailProduct = () => {
         </h2>
         <ul className="mt-8 md:grid grid-cols-2 lg:grid-cols-4 gap-7">
           {productsByCategory &&
-            productsByCategory.map((item) => (
-              <BoxProduct key={item._id} item={item} />
-            ))}
+            productsByCategory
+              .slice(0, 4)
+              .map((item) => <BoxProduct key={item._id} item={item} />)}
         </ul>
         <div
           className={`fixed top-20 md:top-30 -right-5 shadow-xl rounded-xl z-50 bg-white transition duration-300 ${

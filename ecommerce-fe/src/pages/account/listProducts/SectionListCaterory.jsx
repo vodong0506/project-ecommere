@@ -1,19 +1,12 @@
 import React, { useEffect } from "react";
 import useGetListCategory from "../../../hooks/useGetListCategory";
+import { toSlug } from "../../../libs/utils/toSlug";
 
 const SectionListCaterory = () => {
   const data = useGetListCategory();
 
-  const toId = (text) =>
-    text
-      .toLowerCase()
-      .normalize("NFD") // tách dấu
-      .replace(/[\u0300-\u036f]/g, "") // xoá dấu
-      .replace(/\s+/g, "-") // space → -
-      .replace(/[^a-z0-9-]/g, "");
-
   const handleScrollToCategory = (name) => {
-    const id = toId(name);
+    const id = toSlug(name);
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });

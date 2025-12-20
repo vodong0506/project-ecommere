@@ -17,6 +17,10 @@ import { ShoppingCart } from "./pages/account/shoppingCart/ShoppingCart";
 import { ToastContainer } from "react-toastify";
 import DetailProduct from "./pages/detailProduct/DetailProduct";
 import ListProducts from "./pages/account/listProducts/ListProducts";
+import { PaymentOrder } from "./pages/account/paymentOrder/PaymentOrder";
+import ProfileAccount from "./pages/account/profileAccount/ProfileAccount";
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import NotFound from "./pages/404NotFound/NotFound";
 
 function App() {
   const { accessToken } = useSelector((state) => state.auth);
@@ -47,7 +51,7 @@ function App() {
           }
         ></Route>
         <Route
-          path="/:slug"
+          path="/products/:slug"
           element={
             <LayoutAccount>
               <DetailProduct />
@@ -71,6 +75,22 @@ function App() {
           }
         ></Route>
         <Route
+          path="/order"
+          element={
+            <LayoutAccount>
+              <PaymentOrder />
+            </LayoutAccount>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <LayoutAccount>
+              <ProfileAccount />
+            </LayoutAccount>
+          }
+        />
+        <Route
           path="/login"
           element={
             <LayoutAccount>
@@ -86,6 +106,7 @@ function App() {
             </LayoutAccount>
           }
         ></Route>
+        <Route path="/*" element={<NotFound />}></Route>
         ----------------------------------------------------------------
         {/* Admin */}
         <Route

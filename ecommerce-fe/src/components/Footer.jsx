@@ -76,13 +76,28 @@ const Footer = () => {
               Kết nối với chúng tôi
             </h3>
             <div className="flex space-x-4 mt-2">
-              <a href="#" className="hover:text-white">
+              <a
+                href="https://www.facebook.com/vo.ong.554825/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-blue-500 hover:border hover:bg-white rounded-full p-1"
+              >
                 <i className="fab fa-facebook text-xl"></i>
               </a>
-              <a href="#" className="hover:text-white">
+              <a
+                href="https://www.instagram.com/vodong0506/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white hover:border hover:bg-orange-500 rounded-full p-1"
+              >
                 <i className="fab fa-instagram text-xl"></i>
               </a>
-              <a href="#" className="hover:text-white">
+              <a
+                href="https://www.tiktok.com/@vodong0506?lang=vi-VN"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white hover:border hover:bg-black rounded-full p-1"
+              >
                 <i className="fab fa-tiktok text-xl"></i>
               </a>
             </div>
